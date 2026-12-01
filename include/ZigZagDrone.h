@@ -1,23 +1,24 @@
+// File: ZigZagDrone.h | Module: Feature #2 - Enemy Management ZigZagDrone (Proposal)
+// Author: Fardeen Felfeli (Student ID: 10375 | GitHub: FardeenHU)
+
 #ifndef ZIGZAGDRONE_H
 #define ZIGZAGDRONE_H
 
 #include "Drone.h"
 
-// Enemy -> Drone -> ZigZagDrone
-// Moves down like a Drone, but also sways left and right.
-class ZigZagDrone : public Drone 
+class ZigZagDrone : public Drone
 {
-    private:
-        float startX;
-        float amplitude;     // how far it sways from startX
-        float swaySpeed;     // how fast it sways
-        float elapsedTime;
+private:
+    float startX;
+    float amplitude;
+    float swaySpeed;
+    float elapsedTime;
 
-    public:
-        ZigZagDrone();
-        ZigZagDrone(float x, float y, float amplitude = 80.0f);
+public:
+    ZigZagDrone();
+    ZigZagDrone(float x, float y, float amplitude = 90.0f);
 
-        void update(float deltaTime) override;
+    void update(float deltaTime) override;
 };
 
 #endif

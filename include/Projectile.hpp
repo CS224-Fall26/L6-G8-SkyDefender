@@ -1,3 +1,6 @@
+// File: Projectile.hpp | Module: Feature #3 - Weapon System 
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #ifndef PROJECTILE_HPP
 #define PROJECTILE_HPP
 
@@ -10,21 +13,18 @@ private:
     int damage;
     float speed;
     bool active;
-    Coordinates position;    // Composition: Projectile has Coordinates
+    Coordinates position;
     sf::RectangleShape shape;
 
 public:
-    // Constructors & Destructor
     Projectile();
     Projectile(int initDamage, float initSpeed, float startX, float startY);
     ~Projectile();
 
-    // Movement & State Update
     void update(float deltaTime);
     void render(sf::RenderWindow& window) const;
     void deactivate();
 
-    // Const-correct Getters
     int getDamage() const;
     float getSpeed() const;
     bool isActive() const;

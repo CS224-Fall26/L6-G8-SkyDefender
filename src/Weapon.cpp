@@ -1,3 +1,6 @@
+// File: Weapon.cpp | Module: Feature #3 - Weapon System Implementation
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #include "../include/Weapon.hpp"
 
 Weapon::Weapon()
@@ -29,10 +32,8 @@ void Weapon::fire(float startX, float startY, vector<Projectile>& projectiles) {
         return;
     }
 
-    // Spawn a new projectile at the aircraft's firing coordinates
-    projectiles.push_back(Projectile(damage, 600.0f, startX, startY));
+    projectiles.push_back(Projectile(damage, 640.0f, startX, startY));
 
-    // Reset cooldown timer and decrement ammo if finite
     cooldownTimer = fireRate;
     if (ammo > 0) {
         ammo--;
@@ -63,4 +64,10 @@ int Weapon::getAmmo() const {
 
 int Weapon::getCost() const {
     return cost;
+}
+
+void Weapon::setFireRate(float newFireRate) {
+    if (newFireRate > 0.0f) {
+        fireRate = newFireRate;
+    }
 }

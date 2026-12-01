@@ -1,14 +1,23 @@
+// File: StageManager.cpp | Module: Feature #9 - Stage Progression Implementation
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #include "../include/StageManager.hpp"
 
 StageManager::StageManager(int startStage, int totalStages, int stageThreshold)
     : currentStage(startStage), maxStages(totalStages), pointsPerStage(stageThreshold)
 {
     if (currentStage < 1)
+    {
         currentStage = 1;
+    }
     if (maxStages < 1)
+    {
         maxStages = 1;
+    }
     if (pointsPerStage <= 0)
-        pointsPerStage = 500;
+    {
+        pointsPerStage = 400;
+    }
 }
 
 void StageManager::reset()

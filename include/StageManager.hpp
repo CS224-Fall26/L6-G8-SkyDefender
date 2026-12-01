@@ -1,3 +1,6 @@
+// File: StageManager.hpp | Module: Feature #9 - Stage Progression (Proposal)
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #ifndef STAGEMANAGER_HPP
 #define STAGEMANAGER_HPP
 
@@ -9,7 +12,7 @@ private:
     int pointsPerStage;
 
 public:
-    StageManager(int startStage = 1, int totalStages = 3, int stageThreshold = 500);
+    StageManager(int startStage = 1, int totalStages = 3, int stageThreshold = 400);
 
     void reset();
     void update(int currentScore);

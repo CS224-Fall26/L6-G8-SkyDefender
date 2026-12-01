@@ -1,16 +1,19 @@
+// File: Projectile.cpp | Module: Feature #3 - Weapon System Implementation 
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #include "../include/Projectile.hpp"
 
 Projectile::Projectile()
-    : damage(10), speed(600.0f), active(true), position(0.0f, 0.0f) {
-    shape.setSize(sf::Vector2f(6.0f, 16.0f));
-    shape.setFillColor(sf::Color::Yellow);
+    : damage(10), speed(640.0f), active(true), position(0.0f, 0.0f) {
+    shape.setSize(sf::Vector2f(6.0f, 18.0f));
+    shape.setFillColor(sf::Color(255, 225, 70));
     shape.setPosition({position.getX(), position.getY()});
 }
 
 Projectile::Projectile(int initDamage, float initSpeed, float startX, float startY)
     : damage(initDamage), speed(initSpeed), active(true), position(startX, startY) {
-    shape.setSize(sf::Vector2f(6.0f, 16.0f));
-    shape.setFillColor(sf::Color::Yellow);
+    shape.setSize(sf::Vector2f(6.0f, 18.0f));
+    shape.setFillColor(sf::Color(255, 225, 70));
     shape.setPosition({position.getX(), position.getY()});
 }
 
@@ -21,12 +24,10 @@ void Projectile::update(float deltaTime) {
         return;
     }
 
-    // Move upward (negative Y direction in SFML)
     float newY = position.getY() - speed * deltaTime;
     position.setY(newY);
     shape.setPosition({position.getX(), position.getY()});
 
-    // Deactivate once it leaves the top of the screen
     if (newY + shape.getSize().y < 0.0f) {
         active = false;
     }

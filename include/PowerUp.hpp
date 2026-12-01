@@ -1,3 +1,6 @@
+// File: PowerUp.hpp | Module: Feature #5 - Power-ups 
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #ifndef POWERUP_HPP
 #define POWERUP_HPP
 
@@ -23,7 +26,7 @@ private:
     sf::RectangleShape shape;
 
 public:
-    PowerUp(PowerUpType powerType, float startX, float startY, float speed = 120.0f);
+    PowerUp(PowerUpType powerType, float startX, float startY, float speed = 135.0f);
 
     void update(float deltaTime, float windowHeight);
     void render(sf::RenderWindow& window) const;

@@ -1,23 +1,40 @@
+// File: AudioManager.hpp | Module: Feature #10 - Audio & Visuals
+// Author: Arjun (Student ID: 11799 | GitHub: Arjun-Meghwar)
+
 #ifndef AUDIOMANAGER_HPP
 #define AUDIOMANAGER_HPP
 
 #include <SFML/Audio.hpp>
+#include <string>
 
-// Handles optional background music and a firing sound.
 class AudioManager
 {
 private:
     sf::Music backgroundMusic;
     sf::SoundBuffer shootBuffer;
     sf::Sound shootSound;
+
+    bool musicLoaded;
     bool shootSoundLoaded;
+    bool muted;
 
 public:
     AudioManager();
 
-    void playMusic(const std::string& fileName);
-    void playShootSound(const std::string& fileName);
+    bool playMusic(const std::string& fileName);
+    bool loadShootSound(const std::string& fileName);
+
+    bool loadDefaultMusic();
+    bool loadDefaultShootSound();
+
     void playShoot();
+    void ensureMusicPlaying();
+    void pauseMusic();
+    void resumeMusic();
+    void stopMusic();
+
+    void toggleMute();
+    bool isMuted() const;
 };
 
 #endif

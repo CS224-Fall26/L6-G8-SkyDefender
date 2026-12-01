@@ -1,3 +1,6 @@
+// File: Coordinates.cpp | Module: Coordinate System Implementation
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #include "../include/Coordinates.hpp"
 
 Coordinates::Coordinates() : x(0.0f), y(0.0f) {}

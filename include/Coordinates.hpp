@@ -1,3 +1,6 @@
+// File: Coordinates.hpp | Module: Coordinate System (Supporting Class for Aircraft, Enemy, Obstacle, Projectile)
+// Author: Arif Salam (Student ID: 11718 | GitHub: arif-sultan)
+
 #ifndef COORDINATES_HPP
 #define COORDINATES_HPP
 
@@ -10,20 +13,16 @@ private:
     float y;
 
 public:
-    // Default and Parameterized Constructors
     Coordinates();
     Coordinates(float xVal, float yVal);
 
-    // Const-correct Getters
     float getX() const;
     float getY() const;
 
-    // Setters
     void setX(float xVal);
     void setY(float yVal);
     void setPosition(float xVal, float yVal);
 
-    // Operator Overloading (OOP Requirement B.3)
     Coordinates operator+(const Coordinates& other) const;
     bool operator==(const Coordinates& other) const;
 };

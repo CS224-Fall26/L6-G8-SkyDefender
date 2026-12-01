@@ -1,25 +1,25 @@
+// File: Drone.h | Module: Feature #2 - Enemy Management Derived Drone (Proposal)
+// Author: Fardeen Felfeli (Student ID: 10375 | GitHub: FardeenHU)
+
 #ifndef DRONE_H
 #define DRONE_H
 
 #include "Enemy.h"
 
-// Basic enemy: flies straight down the screen.
-class Drone : public Enemy 
+class Drone : public Enemy
 {
-    private:
-        int scoreValue;    // extra attribute, only for Drone and its children
+private:
+    int scoreValue;
 
-    protected:
-        // Lets derived classes (like ZigZagDrone) reuse Drone with their own stats
-        Drone(float x, float y, int health, float speed, int damageOnCollision,
-            int scoreValue);
+protected:
+    Drone(float x, float y, int health, float speed, int damageOnCollision, int scoreValue);
 
-    public:
-        Drone();
-        Drone(float x, float y);
+public:
+    Drone();
+    Drone(float x, float y);
 
-        void update(float deltaTime) override;
-        int getScoreValue() const override;
+    void update(float deltaTime) override;
+    int getScoreValue() const override;
 };
 
 #endif
